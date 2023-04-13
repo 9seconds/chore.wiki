@@ -37,3 +37,16 @@ I will try to express a problem that both $0-dispatch and chore is trying to sol
 Now let's shape a harness of a program.
 
 # Features
+
+When I created chore, I wanted this list:
+
+1. A way of management of scripts of different sizes: from oneliners to huge programs
+2. Script could be implemented in any language. It can even be a binary
+3. Script should be configured externally by named parameters (mostly)
+4. Each parameter has its type, so there should be a way how to validate parameters according to some schema
+5. There should be a way how to compose scripts that should go together, and allow recursive calls
+6. Scripts should be organized in namespaces
+7. Each namespace can be stored somewhere else, symlinks should be possible
+8. Each script should have its own premanaged set of directories
+
+## Namespaces
