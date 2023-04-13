@@ -50,3 +50,15 @@ When I created chore, I wanted this list:
 8. Each script should have its own premanaged set of directories
 
 ## Namespaces
+
+## Scripts
+
+### Own cli dialect
+
+## Script configuration
+
+## Application configuration
+
+## Secret vault
+
+## Environment variables
