@@ -18,4 +18,10 @@ chore won't also probably help you to contribute to project. This contribution i
 
 chore is about helping in routine day-to-day activities. It could be that you have a Jenkins job that produces a lot of logs you need to navigate. Or your software collects a dump of logs you need to search. Or you need to rsync some dump to repopulate your environment. If you use `Ctrl+R` in your shell to find some command and reexecute it as is (or almost as is), this is it: a chore oneliner!
 
-Sometimes you create your own scripts and put them in ~/.bin or /repos/project/tools and execute. Such scripts are also perfect candidates for a chore title.
+Sometimes you create your own scripts and put them in `~/.bin` or `/repos/project/tools` and execute. Such scripts are also perfect candidates for a chore title.
+
+So, what chore script is? chore script is a snippet created to perform some mundane action related to your project: from running make with some parameters to getting dumps of production environment. There is a ideologically close concept called [runbook](https://en.wikipedia.org/wiki/Runbook) and even some [software](https://www.rundeck.com/) around but this jumps further and tries to scale it to the teams. chore is for personal usage. You probably need to author all these scripts, at least I recommend.
+
+You can look at it from other angle. There is some amazing thing called [$0-dispatch pattern](https://www.oilshell.org/blog/2020/02/good-parts-sketch.html#the-0-dispatch-pattern-solves-three-important-problems) I've used a lot. A good idea about this approach is that you create an ad-hoc script that immediately turns into an environment you execute your snippets in. This helps composability of such snippets, provide a natural way of sharing secrets, environment variable, configurations etc. To some extent, chore is a logical continuation of that very simple idea, that is exposed in a separate program to avoid some specifics that I personally find limiting. But spiritual ancestor is $0 dispatch, of course.
+
+Even if you do not care about oilshell, I would wholeheartedly recommend you [their blog](https://www.oilshell.org/blog) as one of the best tech blog around.
