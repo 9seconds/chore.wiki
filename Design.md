@@ -25,3 +25,15 @@ So, what chore script is? chore script is a snippet created to perform some mund
 You can look at it from other angle. There is some amazing thing called [$0-dispatch pattern](https://www.oilshell.org/blog/2020/02/good-parts-sketch.html#the-0-dispatch-pattern-solves-three-important-problems) I've used a lot. A good idea about this approach is that you create an ad-hoc script that immediately turns into an environment you execute your snippets in. This helps composability of such snippets, provide a natural way of sharing secrets, environment variable, configurations etc. To some extent, chore is a logical continuation of that very simple idea, that is exposed in a separate program to avoid some specifics that I personally find limiting. But spiritual ancestor is $0 dispatch, of course.
 
 Even if you do not care about oilshell, I would wholeheartedly recommend you [their blog](https://www.oilshell.org/blog) as one of the best tech blog around.
+
+I will try to express a problem that both $0-dispatch and chore is trying to solve:
+
+1. Even the most creative work in the world has a long tail of mundane tasks everyone has to do on daily basis
+2. Sometimes you want to express them in some scripts and put into Makefile, run.sh, etc. If you have a tools directory in your project, [npm scripts](https://docs.npmjs.com/cli/v9/using-npm/scripts), [Taskfile](https://taskfile.dev/) (or [shell one](https://github.com/adriancooney/Taskfile)), [go script](https://www.thoughtworks.com/insights/blog/praise-go-script-part-ii), this is literally it
+3. These scripts need to be organized somehow, you should be able to move them from one place to another
+4. Even mundane scripts have dull actions you also would like to delegate somewhere else
+5. Scripts are usually need to access some secrets like passwords to production databases, a code to your personal safe in a bank, a name of your first pet and so on. You want to have some vault associated with a set of these scripts.
+
+Now let's shape a harness of a program.
+
+# Features
