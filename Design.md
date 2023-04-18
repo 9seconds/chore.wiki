@@ -192,8 +192,42 @@ If you want `:+d` as a value, then use `::+d`. Also, as usual, double dash means
 $ chore run ns sc -- i am positional
 ```
 
-
 ### Recursion
+
+A beauty of Unix CLI tooling is that is allows to excercise an environment as a REPL of some programming language. The greatest thing is that it makes sense to apply some recursion which in some cases leads to incredibly elegant solutions.
+
+Let's consider a test executor that can take a file name and run a test by its name. This script has 2 parameters, `test-file` and `test-name`. 
+
+```console
+$ chore run wrk test test-file=/repos/project/test/files_test.py test-name XXX
+```
+
+Quite noisy and invonvenient to type. What if your CI gives an output of `test/files_test.py:XXX` as a test identifier? Can we implement a script that will do something about that? Sure
+
+```
+$ cat ~/.config/chore/wrk/test
+#!/bin/bash
+set -eu -o pipefail
+
+if [[ $# -eq 1  ]]; then
+  IFS=":" read test_file test_name <<< "$@"
+  exec $CHORE_SELF "test-file=$test_file" "test-name=$test-name" 
+fi
+
+...
+```
+
+So, if we see a single argument, we split it by colon and push chunks as a parameters to self. This variable contains a command line that executes this scripts with all flags but no positional arguments.
+
+So, for
+
+```console
+$ chore run wrk test +d py=3
+```
+
+`CHORE_SELF` will probably be `/home/user/.config/chore/wrk/test +d py=3`
+
+So, you can append key-values, replace them, amend flags etc. This could help you to make a simpler interfaces where chore can be quite verbose.
 
 ## Script configuration
 
