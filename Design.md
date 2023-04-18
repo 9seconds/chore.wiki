@@ -57,7 +57,7 @@ The main requirement for namespaces is that they have to be movable. It means, i
 
 Let's consider an example:
 
-```shell
+```console
 $ chore run ns aargh
 ```
 
@@ -85,7 +85,7 @@ To have a script run by chore, it has to have executable bit. chore won't even t
 
 Here is how to run sc script from ns namespace:
 
-```shell
+```console
 $ chore run ns sc 
 ```
 
@@ -105,6 +105,57 @@ All scripts have their own set of directories
 All these directories exist when script is started. You do not need to create them, just use.
 
 ### Own cli dialect
+
+When I've started to use early versions of chore, I became very angry separating two types of options: options for a script itself and arguments that look like an options. Let's take a look:
+
+```console
+$ chore run ns sc -d -t -a -b
+```
+
+How would I parse -d and -t by chore and pass -a and -b to a script as arguments? A usual way is to double dash it.
+
+```console
+$ chore run ns sc -d -t -- -a -b
+```
+
+That's fine but becomes quite tedious to insert. But when I had a script that had to be executed like (real example)
+
+```console
+$ chore run ns sc -d -t -- a -b -- lala -b -c
+```
+
+I decided that it is enough and I'll never ever repeat it again. So, that's why chore has its own little CLI dialect. The only thing I regret about but it gives so much benefits that I probably can live with it.
+
+Chore has 3 types of values:
+
+1. Flags
+2. Keywords
+3. Positionals
+
+A rule is:
+
+> As in POSIX, it is possible to mixup flags and keywords but after first positional is consumed, rest of arguments are considered as
+> positionals.
+
+#### Flags
+
+Here is an example of flag
+
+```console
+$ chore run ns sc +debug
+```
+
+Yes, with plus sign. A value of this flag will be visible in _sc_ as `CHORE_F_DEBUG="1"` Any other value is something different. If this environment variable was defined before, no luck, it will be overwritten.
+
+If you want to clear a value, just use `_` prefix:
+
+```console
+$ chore run ns sc +debug +debug _debug
+```
+
+In that case, this environment variable won't be defined. This makes sense with [Recursion](#Recursion).
+
+### Recursion
 
 ## Script configuration
 
