@@ -51,6 +51,32 @@ When I created chore, I wanted this list:
 
 ## Namespaces
 
+Namespace is just a way of _organizing scripts under the same umbrella_. You can think about either _directory_ or symlink to directory. Each namespace has scripts, script settings and secret vault.
+
+The main requirement for namespaces is that they have to be movable. It means, if you rename a namespace or symlink a new one, all scripts should work just right. If these scripts require some namespace to exist, there should be a way how to refer to a current namespace without a concrete name.
+
+Let's consider an example:
+
+```shell
+$ chore run ns aargh
+```
+
+Here _ns_ is a namespace and _aargh_ is a script name. Let's imagine, that do runs another script from its home namespace:
+
+```bash
+chore run ns something
+```
+
+If you rename _ns_ to _sn_, this script won't work. That's why there is a magical notation, called `.` that represents a current namespace of the script:
+
+```bash
+chore run . something
+```
+
+In that case, you refer to the same namespace even if _ns_ is renamed to _sn_, no need to rework your scripts.
+
+All namespaces are placed under `$XDG_CONFIG_HOME/chore` (or `~/.config/chore`) as directories. You can symlink your namespaces from git repositories there.
+
 ## Scripts
 
 ### Own cli dialect
