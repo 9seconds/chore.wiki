@@ -132,11 +132,6 @@ Chore has 3 types of values:
 2. Keywords
 3. Positionals
 
-A rule is:
-
-> As in POSIX, it is possible to mixup flags and keywords but after first positional is consumed, rest of arguments are considered as
-> positionals.
-
 #### Flags
 
 Here is an example of flag
@@ -172,6 +167,31 @@ $ console run ns sc key=value1 key=value2
 ```
 
 `CHORE_P_KEY` will have `value2`. But if we want to have a list of all values, then use `CHORE_PL_KEY` instead. Its value will be `value1\nvalue2` (newline separated).
+
+#### Positional arguments
+
+Positionals are just normal arguments that you usually use. There are 3 important things worth to mention:
+
+Positionals are viral. If positional is defined, then rest of arguments are also positionals:
+
+```console
+$ chore run ns sc +d argument +d k=v
+```
+
+with have a `d` flag and [`argument`, `+d`, `k=v`] list of positionals.
+
+Positionals could have `:` prefix to treat it literally. So, if you want `+d` as a positional value, then do
+
+```console
+$ chore run ns sc :+d
+```
+
+If you want `:+d` as a value, then use `::+d`. Also, as usual, double dash means that here go positionals:
+
+```console
+$ chore run ns sc -- i am positional
+```
+
 
 ### Recursion
 
