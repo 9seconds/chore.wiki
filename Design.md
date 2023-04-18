@@ -91,7 +91,7 @@ $ chore run ns sc
 
 and sc is expected to be placed in `$XDG_CONFIG_HOME/chore/ns/sc` (or `~/.config/chore/ns/sc` by default)
 
-## Directories
+### Directories
 
 All scripts have their own set of directories
 
