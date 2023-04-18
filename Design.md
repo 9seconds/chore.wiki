@@ -75,9 +75,34 @@ chore run . something
 
 In that case, you refer to the same namespace even if _ns_ is renamed to _sn_, no need to rework your scripts.
 
-All namespaces are placed under `$XDG_CONFIG_HOME/chore` (or `~/.config/chore`) as directories. You can symlink your namespaces from git repositories there.
-
+All namespaces are placed under `$XDG_CONFIG_HOME/chore` (or `~/.config/chore`) as directories. You can symlink your namespaces from git repositories there. For example, _ns_ namespace will be placed in `~/.config/chore/ns` but [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) allows to redefine it.
+ 
 ## Scripts
+
+Scripts can be implemented in any language. Actually, they even should not be text files, they might be binaries. Just something that has executable bit set and that can be executed. chore usually refers to these executables as scripts, and even has a command that starts a text editor for your own modifications, but that's just for a very common usecase.
+
+To have a script run by chore, it has to have executable bit. chore won't even try to run a file that looks like a script but has no such bit. Also, scripts should have a flat structure in namespace, no directories etc are allowed. Do not overcomplexify.
+
+Here is how to run sc script from ns namespace:
+
+```shell
+$ chore run ns sc 
+```
+
+and sc is expected to be placed in `$XDG_CONFIG_HOME/chore/ns/sc` (or `~/.config/chore/ns/sc` by default)
+
+## Directories
+
+All scripts have their own set of directories
+
+| Environment variable | Default value                | Description                                                                        | 
+| -------------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| `CHORE_PATH_DATA`    | `~/.local/share/chore/ns/sc` | Directory where persistent application data is stored.                             |
+| `CHORE_PATH_CACHE`   | `~/.cache/chore/ns/sc`       | Directory for a data that is OK to lose.                                           |
+| `CHORE_PATH_STATE`   | `~/.local/state/chore/ns/sc` | Directory for a that is not a cache, but not a persistent data. Logs, for example. |
+| `CHORE_PATH_TEMP`    | `/tmp/...`                   | A neat temporary directory that will be removed after execution.                   |
+
+All these directories exist when script is started. You do not need to create them, just use.
 
 ### Own cli dialect
 
