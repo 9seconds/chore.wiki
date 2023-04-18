@@ -145,7 +145,7 @@ Here is an example of flag
 $ chore run ns sc +debug
 ```
 
-Yes, with plus sign. A value of this flag will be visible in _sc_ as `CHORE_F_DEBUG="1"` Any other value is something different. If this environment variable was defined before, no luck, it will be overwritten.
+Yes, with plus sign. A value of this flag will be visible in _sc_ as `CHORE_F_DEBUG` with a value `1`. Always. Any other value is something different and probably does not come from chore. If this environment variable was defined before, no luck, it will be overwritten.
 
 If you want to clear a value, just use `_` prefix:
 
@@ -153,7 +153,25 @@ If you want to clear a value, just use `_` prefix:
 $ chore run ns sc +debug +debug _debug
 ```
 
-In that case, this environment variable won't be defined. This makes sense with [Recursion](#Recursion).
+In that case, this environment variable won't be defined. This makes sense with [Recursion](#recursion).
+
+#### Keywords
+
+Keyword is a key and a value. Keys could be the same as in flags, there is no intersection. And it is possible to repeat keywords to make a list. A value is validated by a rule in a script config.
+
+So,
+
+```console
+$ console run ns sc key=value
+```
+
+A validated value will be visible as `CHORE_P_KEY` environment variable. What if we have many definitons?
+
+```console
+$ console run ns sc key=value1 key=value2
+```
+
+`CHORE_P_KEY` will have `value2`. But if we want to have a list of all values, then use `CHORE_PL_KEY` instead. Its value will be `value1\nvalue2` (newline separated).
 
 ### Recursion
 
